@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EpicStudio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <h2>Вхід</h2>
+    <input type="text" id="usernameInput" placeholder="Введіть логін" />
+    <input type="password" id="passwordInput" placeholder="Введіть пароль" />
+    <button onclick="login()">Увійти</button>
+  </div>
+
+  <div class="main-screen" id="mainScreen" style="display: none;">
+    <header>
+      <div class="user-section">
+        <label for="avatarInput">
+          <img id="avatar" src="default-avatar.png" alt="Avatar" />
+        </label>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="changeAvatar(event)">
+        <span id="greeting"></span>
+      </div>
+      <button onclick="toggleUserList()">Користувачі</button>
+      <button onclick="toggleChat()">Чат 💬</button>
+    </header>
+
+    <div class="user-list" id="userList" style="display: none;">
+      <h3>Користувачі</h3>
+      <div class="user" onclick="openChatWith('kostya')">
+        <img src="default-avatar.png" class="user-pic" id="pic-kostya" />
+        <span>Костянтин Рубан</span>
+      </div>
+      <div class="user" onclick="openChatWith('arsen')">
+        <img src="default-avatar.png" class="user-pic" id="pic-arsen" />
+        <span>Арсеній Чуб</span>
+      </div>
+    </div>
+
+    <div class="chat" id="chat" style="display:none; flex-direction: column;">
+      <div class="chat-header">
+        <img id="chatAvatar" src="default-avatar.png" alt="Avatar" />
+        <span id="chatUserName"></span>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Напишіть повідомлення..." onkeydown="if(event.key==='Enter') sendMessage()" />
+        <button onclick="sendMessage()">Відправити</button>
+      </div>
+    </div>
+
+    <div class="profile" id="profile"></div>
+
+    <div class="contact-admin">
+      <h3>Написати Главному Адміністратору</h3>
+      <form action="https://formspree.io/f/your-form-id" method="POST">
+        <input type="text" name="name" placeholder="Ваше ім’я" required />
+        <input type="email" name="email" placeholder="Ваш Email" required />
+        <textarea name="message" placeholder="Ваше повідомлення" required></textarea>
+        <button type="submit">Надіслати</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
